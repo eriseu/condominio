@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ClassifiedType {
+  SALE
+  DONATION
+  LOAN
+}
+
+model Condo {
+  id        String       @id @default(cuid())
+  name      String
+  users     User[]
+  posts     Post[]
+  comments  Comment[]
+  classifieds Classified[]
+  services  Service[]
+  createdAt DateTime     @default(now())
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         String        @default("resident")
+  condoId      String
+  condo        Condo         @relation(fields: [condoId], references: [id])
+  posts        Post[]
+  comments     Comment[]
+  classifieds  Classified[]
+  services     Service[]
+  createdAt    DateTime      @default(now())
+}
+
+model Post {
+  id        String      @id @default(cuid())
+  title     String
+  content   String
+  condoId   String
+  condo     Condo       @relation(fields: [condoId], references: [id])
+  authorId  String
+  author    User        @relation(fields: [authorId], references: [id])
+  comments  Comment[]
+  createdAt DateTime    @default(now())
+}
+
+model Comment {
+  id        String     @id @default(cuid())
+  content   String
+  postId    String
+  post      Post       @relation(fields: [postId], references: [id])
+  authorId  String
+  author    User       @relation(fields: [authorId], references: [id])
+  condoId   String
+  condo     Condo      @relation(fields: [condoId], references: [id])
+  createdAt DateTime   @default(now())
+}
+
+model Classified {
+  id          String          @id @default(cuid())
+  title       String
+  description String
+  type        ClassifiedType
+  price       Float?
+  condoId     String
+  condo       Condo           @relation(fields: [condoId], references: [id])
+  authorId    String
+  author      User            @relation(fields: [authorId], references: [id])
+  createdAt   DateTime        @default(now())
+}
+
+model Service {
+  id          String      @id @default(cuid())
+  title       String
+  description String
+  category    String
+  contact     String
+  condoId     String
+  condo       Condo       @relation(fields: [condoId], references: [id])
+  authorId    String
+  author      User        @relation(fields: [authorId], references: [id])
+  createdAt   DateTime    @default(now())
+}
