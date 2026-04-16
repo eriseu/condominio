@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="/var/www/condo-social"
+APP_DIR="/www/wwwroot/condominio"
 
 cd "$APP_DIR"
 

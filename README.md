@@ -84,7 +84,7 @@ Workflow em `.github/workflows/ci-cd.yml` com:
 
 ## Deploy VPS
 
-1. Configure app em `/var/www/condo-social`
+1. Configure app em `/www/wwwroot/condominio`
 2. Configure `.env` de backend e frontend
 3. Build de producao + PM2 com `infra/pm2/ecosystem.config.cjs`
 4. Configure Nginx com `infra/nginx/default.conf`

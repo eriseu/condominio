@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'condo-backend',
-      cwd: '/var/www/condo-social/backend',
+      cwd: '/www/wwwroot/condominio/backend',
       script: 'dist/main.js',
       interpreter: 'node',
       env: {
@@ -12,7 +12,7 @@ module.exports = {
     },
     {
       name: 'condo-frontend',
-      cwd: '/var/www/condo-social/frontend',
+      cwd: '/www/wwwroot/condominio/frontend',
       script: 'node_modules/next/dist/bin/next',
       args: 'start -p 3000',
       interpreter: 'node',

@@ -43,6 +43,6 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            cd /var/www/condo-social
+            cd /www/wwwroot/condominio
             chmod +x infra/scripts/deploy.sh
             ./infra/scripts/deploy.sh
