@@ -3,6 +3,9 @@ set -euo pipefail
 
 APP_DIR="/www/wwwroot/condominio"
 
+# Avoid "dubious ownership" errors when deploy runs as a different user.
+git config --global --add safe.directory "$APP_DIR" || true
+
 cd "$APP_DIR"
 
 git pull origin main
